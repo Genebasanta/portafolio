@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sobre-mi.html",
+      "destination": "/#perfil",
+      "permanent": false
+    },
+    {
+      "source": "/experiencia.html",
+      "destination": "/#experiencia",
+      "permanent": false
+    },
+    {
+      "source": "/proyectos.html",
+      "destination": "/#proyectos",
+      "permanent": false
+    },
+    {
+      "source": "/contacto.html",
+      "destination": "/#contacto",
+      "permanent": false
+    }
+  ]
+}

@@ -1,339 +1,47 @@
-<!DOCTYPE html><html class="dark" data-lt-installed="true" lang="es" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Génesis Basanta</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Newsreader:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "on-background": "#e5e2e1",
-                    "secondary": "#c7c6c4",
-                    "on-tertiary-container": "#454544",
-                    "tertiary-fixed-dim": "#c8c6c5",
-                    "on-tertiary": "#313030",
-                    "surface": "#131313",
-                    "on-error-container": "#ffdad6",
-                    "error-container": "#93000a",
-                    "primary": "#f2ca50",
-                    "on-secondary": "#303130",
-                    "on-surface": "#e5e2e1",
-                    "on-secondary-container": "#b5b5b3",
-                    "background": "#131313",
-                    "on-primary-fixed-variant": "#574500",
-                    "surface-container-low": "#1c1b1b",
-                    "surface-tint": "#e9c349",
-                    "error": "#ffb4ab",
-                    "inverse-on-surface": "#313030",
-                    "inverse-surface": "#e5e2e1",
-                    "surface-container-lowest": "#0e0e0e",
-                    "tertiary": "#d0cdcd",
-                    "surface-container-highest": "#353534",
-                    "outline": "#99907c",
-                    "on-tertiary-fixed": "#1c1b1b",
-                    "on-secondary-fixed": "#1b1c1b",
-                    "primary-fixed": "#ffe088",
-                    "secondary-fixed": "#e3e2e0",
-                    "primary-container": "#d4af37",
-                    "surface-dim": "#131313",
-                    "tertiary-container": "#b4b2b2",
-                    "surface-container-high": "#2a2a2a",
-                    "on-surface-variant": "#d0c5af",
-                    "on-primary-container": "#554300",
-                    "on-error": "#690005",
-                    "secondary-fixed-dim": "#c7c6c4",
-                    "inverse-primary": "#735c00",
-                    "outline-variant": "#4d4635",
-                    "tertiary-fixed": "#e5e2e1",
-                    "surface-bright": "#3a3939",
-                    "surface-container": "#201f1f",
-                    "on-tertiary-fixed-variant": "#474746",
-                    "surface-variant": "#353534",
-                    "secondary-container": "#464746",
-                    "on-primary-fixed": "#241a00",
-                    "primary-fixed-dim": "#e9c349",
-                    "on-secondary-fixed-variant": "#464746",
-                    "on-primary": "#3c2f00"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "fontFamily": {
-                    "headline": ["Manrope"],
-                    "body": ["Newsreader"],
-                    "label": ["Manrope"]
-            },
-            "animation": {
-                "fade-in-up": "fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-                "slide-in-right": "slideInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-                "float": "float 6s ease-in-out infinite",
-                "marquee": "marquee 40s linear infinite",
-            },
-            "keyframes": {
-                fadeInUp: {
-                    "0%": { opacity: "0", transform: "translateY(40px)" },
-                    "100%": { opacity: "1", transform: "translateY(0)" }
-                },
-                slideInRight: {
-                    "0%": { opacity: "0", transform: "translateX(60px)" },
-                    "100%": { opacity: "1", transform: "translateX(0)" }
-                },
-                float: {
-                    "0%, 100%": { transform: "translateY(0)" },
-                    "50%": { transform: "translateY(-15px)" }
-                },
-                marquee: {
-                    "0%": { transform: "translateX(0)" },
-                    "100%": { transform: "translateX(-50%)" }
-                }
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: minmax(180px, auto);
-            gap: 1.5rem;
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .smooth-scroll {
-            scroll-behavior: smooth;
-        }
-        .gilt-glow:hover {
-            box-shadow: 0 0 30px rgba(242, 202, 80, 0.15);
-        }
-        .marquee-container {
-            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-        }
-    </style>
-</head>
-<body class="bg-background text-on-background font-body selection:bg-primary/30 smooth-scroll">
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-[100] bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
-<div class="flex justify-between items-center px-8 py-5 max-w-7xl mx-auto">
-<span class="text-xl font-bold text-primary tracking-tighter font-headline">Génesis Basanta</span>
-<div class="hidden md:flex items-center gap-10">
-<a class="font-headline uppercase tracking-wider text-[0.7rem] text-primary font-bold border-b-2 border-primary pb-1 transition-all" href="index.html">Inicio</a>
-<a class="font-headline uppercase tracking-wider text-[0.7rem] text-secondary hover:text-primary transition-colors duration-300" href="sobre-mi.html">Sobre Mí</a>
-<a class="font-headline uppercase tracking-wider text-[0.7rem] text-secondary hover:text-primary transition-colors duration-300" href="experiencia.html">Experiencia</a>
-<a class="font-headline uppercase tracking-wider text-[0.7rem] text-secondary hover:text-primary transition-colors duration-300" href="proyectos.html">Proyectos</a>
-<a class="font-headline uppercase tracking-wider text-[0.7rem] text-secondary hover:text-primary transition-colors duration-300" href="contacto.html">Contacto</a>
-</div>
-<button class="bg-primary text-on-primary px-7 py-2.5 rounded-full font-headline font-bold text-[0.7rem] uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-primary/10">Contáctame</button>
-</div>
-</nav>
-<main class="pt-40 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
-<!-- Hero Section -->
-<section class="mb-20 overflow-hidden">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-<div class="lg:col-span-7 animate-fade-in-up">
-<span class="font-headline text-primary uppercase tracking-[0.4em] text-[0.7rem] block mb-6 opacity-80">Génesis Basanta // Datos &amp; Estrategia</span>
-<h1 class="font-headline text-5xl md:text-8xl font-extrabold text-on-surface leading-[1.05] tracking-tight mb-8">Data con dirección.</h1>
-<p class="text-lg md:text-2xl text-on-surface-variant max-w-xl mb-12 leading-relaxed opacity-90">
-                        Transformando ecosistemas de datos complejos en motores de crecimiento accionables para líderes del mercado global.
-                    </p>
-<div class="flex flex-wrap gap-6">
-<button class="bg-primary text-on-primary px-10 py-5 rounded-full font-headline font-bold text-sm uppercase tracking-widest hover:brightness-110 hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-primary/20">Casos de Éxito</button>
-</div>
-</div>
-<div class="lg:col-span-5 relative animate-slide-in-right">
-<div class="aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-surface-container-high shadow-2xl relative z-10 group animate-float">
-<img alt="Génesis Basanta retrato profesional" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYUTGzYP7grKnDWYBn0ZlBoe2zP7wV1YO8TINs1QH4nbADfA9KiiTyZcwggSOIBIeSHaLeE62DBIMul3nnZgqRoX8NA0E70KCOfhcWyWi5uY2TdyhmY-ekjr8quoo4uCKseEL76YzX1Nxhsz-Pnlz3IHYnj-h37GD-ND9Cp9uO8HrFR578KZC02mUczzpTPk5Z1aau0xmgXIoJH_YZed_uE5rQZXY8S2W5vP5gZXo16nto_bjf0NrGtC0QFbCeKAap_HAV_xgy9IVH">
-<div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[2.5rem] pointer-events-none"></div>
-</div>
-<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/10 blur-[100px] rounded-full z-0"></div>
-<div class="absolute -top-16 -right-16 w-80 h-80 bg-primary-container/5 blur-[120px] rounded-full z-0"></div>
-</div>
-</div>
-</section>
-<!-- Logo Marquee Section -->
-<section class="mb-32 overflow-hidden reveal active">
-<p class="font-headline text-[0.6rem] text-secondary/40 uppercase tracking-[0.5em] text-center mb-10">Con la confianza de marcas líderes</p>
-<div class="marquee-container overflow-hidden whitespace-nowrap relative">
-<div class="flex gap-20 items-center animate-marquee w-max">
-<!-- Brand Logos Set 1 -->
-<img alt="Natura" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBog0So8AIgtiHa6s3f6bnCIBUhLR034xXIF9nAYhvxlXBHSvJyfD5ARNINAUK2I7HbEl2BrYQoIRgZ8GBBVaNKv8upWSzaAOAe9hczd6FG_OcYkrqgPWHL99h3tFh2PwOoUc-l40qfCV3ol5LjNzJWOvTRIhVltL15VNA2OAn8JBicKaAiAst0E4uazdLvByFnx64JuaZsGD_MgyZ5HNuI6Y3WguCgkQfrigcUIBEKj0ZKo5_vZDQg02nUwHJ3jzrFXrqE9wUTJfwO">
-<img alt="LG" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf5AexJj7Di9ZKiZuHst1LuKpCGmTyIoNaKW30-SKNYkss_hwSDjHnayB4ImrRp9uncVxEfzvn9VicsF3bPr8t1ZLMg1UEFoS3LQh7AilqEEMHOFfEa0LPNK1RcMsQTB-7RDH0KysDmxe-zbKz7LhCSN1nZbgkBBXgiBldkNy5Qb6gFdDn_Ms4ZV24KGUKfycfdk-OA4z-LmVLAmbXTJOOPCsBGSHxdIVwNqNgetknBrbkdFAm0QIZl9nUByhN9rG2UoSMM9Ix5mrG">
-<img alt="Google" class="h-8 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgYXzsBkXTzuZXU9ElImTvYDy7aRWvT4-jhyzxr-vgZ3B3v3ZyowG-xE9hgzHmvcpLtyFVaXDB-WK6SYBzT9XK0keRY0Hnqgib8XAaFLmsJ7L_IO63tVc14UPjdsYuDHbmZjrbtE1IFJWpVEF2qwcRjKDUHHQFhb98v3-i3m7FjvOCyJbYN3AwC_w9AN8mJZk2yyYH8ri2pHc92S08H9yd-HCYLUbAry29BRAupPhSwVP1ln0-_2CfHNIVyii_YeS1sAOKqPZZqvOh">
-<img alt="Coca-Cola" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjRB9atRopfYwOYmCgOFlmgHIawDabv0-f81dl88QMgll4Yf30A7agrSnX5OBTJOFm2qn3KALiN2DaeqxKTJ6hINu5vvA42T8IJgTqHe2A94_JAjZcbDR8UhnQdhCf0W-xoJb36WmZG8xLx8gTfWB7ScaDc-lBhUErt124xNgKy6ywoNIFx399UtlUzNEZJ9s6qBiR9_pa3T5afh4EgnpV9bowDcxixjnvbkbMZWDMtMk0uyBgfWDV5WqXWVjEcH4JFm2X2B5W_Fhs">
-<img alt="Ford" class="h-12 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEWbfZ0Z9xzc7kxZZAUn-ruZECOmGqGMdOvUeiCaHaf2NSStbExagKzskQksW_FH048LXU9VhYxxq-hl3RPf0o2xeasUUp0njIPvi8FFbLQS1hb0jFfr9vG9XGLT65Jp0Ak5o0urYOTZQqL0q3h7YCZGeQyxnRoWQd3riaudhii0Mxb9f9pPo7C721PVBk-hVqwOr8xJLtRswhnEpU4ZhUdM1Gm3qXz3uVQnIhHfmp0cI98FKF0S9spqdmGWZmicttB_yLSPCBIoQG">
-<img alt="Honda" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf2aQVRT274C1kvVzUdqv_6j1r00RJa1yIm2o9MXG3B3LreTxlrSDGx-KDT-9XZcSBPaj_d0n0z-KhVnpkBw8taJk8PaSW4f29CY_Co7ZRsONRZLNbtM7-sjBCQiv3iDdzEGr21zKQ2HlNmSpP-riCDpZ77e-Cxmv-grG5MHtty_Yi0YtY0uLqHaL_8l9aE9VjMfXzSRfL6Fd23pjQVoIr2hn92Ii9P5YKK7UNfXbvConmRVW-M7fVgu1ZH1L3nP2HWtfBiaJnXBlG">
-<img alt="Marriott" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJO3HhSpTgp37WeSmEMfOUJUp-8rfzr2LzQF9Gjs-8wqbU9SKMwP5byea0iriXzSv39o_H0yAcOhIahCnpadjsclV7aHQGWAPdf03__xrkXfRRdMIu155o4X7-C69UER7UD5WNez63QHP7TP4RNhDB98G6pwdN_6E2KWFfooogWh_6_DwP5vyBpeAs4dlRcEZ2Qx0VMzw_9bOdukFOEsTtnHy3yawGZea6D2V98hoOnomoiPu1fV4zm_mm-1ilFyR_SBiAbT_KPbK-">
-<!-- Duplicate for seamless loop -->
-<img alt="Natura" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBog0So8AIgtiHa6s3f6bnCIBUhLR034xXIF9nAYhvxlXBHSvJyfD5ARNINAUK2I7HbEl2BrYQoIRgZ8GBBVaNKv8upWSzaAOAe9hczd6FG_OcYkrqgPWHL99h3tFh2PwOoUc-l40qfCV3ol5LjNzJWOvTRIhVltL15VNA2OAn8JBicKaAiAst0E4uazdLvByFnx64JuaZsGD_MgyZ5HNuI6Y3WguCgkQfrigcUIBEKj0ZKo5_vZDQg02nUwHJ3jzrFXrqE9wUTJfwO">
-<img alt="LG" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf5AexJj7Di9ZKiZuHst1LuKpCGmTyIoNaKW30-SKNYkss_hwSDjHnayB4ImrRp9uncVxEfzvn9VicsF3bPr8t1ZLMg1UEFoS3LQh7AilqEEMHOFfEa0LPNK1RcMsQTB-7RDH0KysDmxe-zbKz7LhCSN1nZbgkBBXgiBldkNy5Qb6gFdDn_Ms4ZV24KGUKfycfdk-OA4z-LmVLAmbXTJOOPCsBGSHxdIVwNqNgetknBrbkdFAm0QIZl9nUByhN9rG2UoSMM9Ix5mrG">
-<img alt="Google" class="h-8 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgYXzsBkXTzuZXU9ElImTvYDy7aRWvT4-jhyzxr-vgZ3B3v3ZyowG-xE9hgzHmvcpLtyFVaXDB-WK6SYBzT9XK0keRY0Hnqgib8XAaFLmsJ7L_IO63tVc14UPjdsYuDHbmZjrbtE1IFJWpVEF2qwcRjKDUHHQFhb98v3-i3m7FjvOCyJbYN3AwC_w9AN8mJZk2yyYH8ri2pHc92S08H9yd-HCYLUbAry29BRAupPhSwVP1ln0-_2CfHNIVyii_YeS1sAOKqPZZqvOh">
-<img alt="Coca-Cola" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjRB9atRopfYwOYmCgOFlmgHIawDabv0-f81dl88QMgll4Yf30A7agrSnX5OBTJOFm2qn3KALiN2DaeqxKTJ6hINu5vvA42T8IJgTqHe2A94_JAjZcbDR8UhnQdhCf0W-xoJb36WmZG8xLx8gTfWB7ScaDc-lBhUErt124xNgKy6ywoNIFx399UtlUzNEZJ9s6qBiR9_pa3T5afh4EgnpV9bowDcxixjnvbkbMZWDMtMk0uyBgfWDV5WqXWVjEcH4JFm2X2B5W_Fhs">
-<img alt="Ford" class="h-12 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEWbfZ0Z9xzc7kxZZAUn-ruZECOmGqGMdOvUeiCaHaf2NSStbExagKzskQksW_FH048LXU9VhYxxq-hl3RPf0o2xeasUUp0njIPvi8FFbLQS1hb0jFfr9vG9XGLT65Jp0Ak5o0urYOTZQqL0q3h7YCZGeQyxnRoWQd3riaudhii0Mxb9f9pPo7C721PVBk-hVqwOr8xJLtRswhnEpU4ZhUdM1Gm3qXz3uVQnIhHfmp0cI98FKF0S9spqdmGWZmicttB_yLSPCBIoQG">
-<img alt="Honda" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf2aQVRT274C1kvVzUdqv_6j1r00RJa1yIm2o9MXG3B3LreTxlrSDGx-KDT-9XZcSBPaj_d0n0z-KhVnpkBw8taJk8PaSW4f29CY_Co7ZRsONRZLNbtM7-sjBCQiv3iDdzEGr21zKQ2HlNmSpP-riCDpZ77e-Cxmv-grG5MHtty_Yi0YtY0uLqHaL_8l9aE9VjMfXzSRfL6Fd23pjQVoIr2hn92Ii9P5YKK7UNfXbvConmRVW-M7fVgu1ZH1L3nP2HWtfBiaJnXBlG">
-<img alt="Marriott" class="h-10 w-auto object-contain hover:scale-110 transition-all cursor-default filter brightness-0 invert opacity-70 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJO3HhSpTgp37WeSmEMfOUJUp-8rfzr2LzQF9Gjs-8wqbU9SKMwP5byea0iriXzSv39o_H0yAcOhIahCnpadjsclV7aHQGWAPdf03__xrkXfRRdMIu155o4X7-C69UER7UD5WNez63QHP7TP4RNhDB98G6pwdN_6E2KWFfooogWh_6_DwP5vyBpeAs4dlRcEZ2Qx0VMzw_9bOdukFOEsTtnHy3yawGZea6D2V98hoOnomoiPu1fV4zm_mm-1ilFyR_SBiAbT_KPbK-">
-</div>
-</div>
-</section>
-<!-- Bento Grid: Expertise & Trajectory -->
-<section class="bento-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-<!-- Expertise Highlight 1 -->
-<div class="reveal lg:col-span-2 bg-surface-container-low p-10 rounded-[2rem] border border-outline-variant/5 hover:border-primary/20 hover:bg-surface-container transition-all duration-500 group gilt-glow active">
-<div class="flex justify-between items-start mb-16">
-<div class="bg-surface-container-highest p-4 rounded-2xl group-hover:bg-primary/10 transition-colors duration-500">
-<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform duration-500" data-icon="analytics">analytics</span>
-</div>
-</div>
-<h3 class="font-headline text-3xl font-bold text-on-surface mb-4">Análisis de Datos</h3>
-<p class="text-on-surface-variant font-body text-xl leading-relaxed mb-8 opacity-80">Descubriendo narrativas ocultas en conjuntos de datos a gran escala para impulsar el modelado predictivo y la optimización de la eficiencia.</p>
-<div class="flex gap-3">
-<span class="px-4 py-1.5 bg-surface-variant/50 border border-outline-variant/10 text-secondary text-[0.65rem] rounded-full font-headline uppercase tracking-wider group-hover:border-primary/30 transition-colors duration-500">SQL</span>
-<span class="px-4 py-1.5 bg-surface-variant/50 border border-outline-variant/10 text-secondary text-[0.65rem] rounded-full font-headline uppercase tracking-wider group-hover:border-primary/30 transition-colors duration-500">Python</span>
-<span class="px-4 py-1.5 bg-surface-variant/50 border border-outline-variant/10 text-secondary text-[0.65rem] rounded-full font-headline uppercase tracking-wider group-hover:border-primary/30 transition-colors duration-500">Tableau</span>
-</div>
-</div>
-<!-- Experience Logo Cloud -->
-<div class="reveal lg:col-span-2 bg-surface-container-low p-10 rounded-[2rem] border border-outline-variant/5 flex flex-col justify-between hover:border-primary/20 transition-all duration-500 group active">
-<h3 class="font-headline text-[0.65rem] text-primary uppercase tracking-[0.3em] mb-12 opacity-80">Trayectoria Profesional</h3>
-<div class="grid grid-cols-3 gap-10 items-center">
-<div class="flex flex-col items-center gap-3 group/logo cursor-pointer">
-<div class="w-16 h-16 rounded-2xl bg-surface-container-highest flex items-center justify-center group-hover/logo:bg-primary/5 transition-all duration-300">
-<span class="material-symbols-outlined text-3xl text-secondary group-hover/logo:text-primary transition-colors duration-300" data-icon="cloud_done">cloud_done</span>
-</div>
-<span class="font-headline text-[0.6rem] uppercase tracking-widest text-secondary group-hover/logo:text-on-surface transition-colors">Google</span>
-</div>
-<div class="flex flex-col items-center gap-3 group/logo cursor-pointer">
-<div class="w-16 h-16 rounded-2xl bg-surface-container-highest flex items-center justify-center group-hover/logo:bg-primary/5 transition-all duration-300">
-<span class="material-symbols-outlined text-3xl text-secondary group-hover/logo:text-primary transition-colors duration-300" data-icon="refresh">refresh</span>
-</div>
-<span class="font-headline text-[0.6rem] uppercase tracking-widest text-secondary group-hover/logo:text-on-surface transition-colors">Coca-Cola</span>
-</div>
-<div class="flex flex-col items-center gap-3 group/logo cursor-pointer">
-<div class="w-16 h-16 rounded-2xl bg-surface-container-highest flex items-center justify-center group-hover/logo:bg-primary/5 transition-all duration-300">
-<span class="material-symbols-outlined text-3xl text-secondary group-hover/logo:text-primary transition-colors duration-300" data-icon="directions_car">directions_car</span>
-</div>
-<span class="font-headline text-[0.6rem] uppercase tracking-widest text-secondary group-hover/logo:text-on-surface transition-colors">Ford</span>
-</div>
-</div>
-<div class="mt-12 pt-10 border-t border-outline-variant/10">
-<p class="font-body italic text-secondary text-lg leading-snug opacity-80">"Aportando rigor analítico a las marcas más icónicas del mundo."</p>
-</div>
-</div>
-<!-- Digital Strategy Unit -->
-<div class="reveal lg:col-span-1 bg-surface-container-low p-10 rounded-[2rem] border border-outline-variant/5 hover:bg-surface-container-high hover:-translate-y-2 transition-all duration-500 group gilt-glow active">
-<span class="material-symbols-outlined text-primary mb-8 block text-4xl group-hover:rotate-12 transition-transform duration-500" data-icon="tactic">tactic</span>
-<h3 class="font-headline text-2xl font-bold text-on-surface mb-3">Estrategia Digital</h3>
-<p class="text-on-surface-variant text-base font-body opacity-70">Diseñando ecosistemas multicanal que conectan la intención del consumidor con los objetivos del negocio.</p>
-</div>
-<!-- Performance Marketing Unit -->
-<div class="reveal lg:col-span-1 bg-surface-container-low p-10 rounded-[2rem] border border-outline-variant/5 hover:bg-surface-container-high hover:-translate-y-2 transition-all duration-500 group gilt-glow active">
-<span class="material-symbols-outlined text-primary mb-8 block text-4xl group-hover:scale-110 transition-transform duration-500" data-icon="ads_click">ads_click</span>
-<h3 class="font-headline text-2xl font-bold text-on-surface mb-3">Rendimiento</h3>
-<p class="text-on-surface-variant text-base font-body opacity-70">Optimizando&nbsp; ROAS a través de pruebas A/B y atribución algorítmica.</p>
-</div>
-<!-- Visual Break/Gallery -->
-<div class="reveal lg:col-span-2 relative overflow-hidden rounded-[2rem] bg-surface-container-high min-h-[340px] group active">
-<img alt="Visualización abstracta de datos" class="w-full h-full object-cover opacity-40 mix-blend-luminosity group-hover:scale-110 group-hover:opacity-60 transition-all duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuXu9B2HcEVtgH6oBYY-HR1GrUU4vmEF6oTU248Ykv7Uo_b97uqBGZ_TMb1RQQX7AO2NWMnZeBNtTM45cecdbsMtliwu3c0bK4HzyhuYkXs25HjuVBNPNJldzehaej3nUe55ZlFcMpMkSsxU3yHKxoKmiUFqDPhYMlWwuZ-b8iwD7641qWEd_fajp15olbAMmPeammUDeZChYoNTzyM_tcWHUrQ2_fl82lVMm000-AoAALa4Vtcm4wkyBtqlBSWgrWYz0sa5fqnutI">
-<div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-background/90 via-background/40 to-transparent">
-<p class="font-headline text-primary font-bold uppercase tracking-[0.4em] text-[0.6rem] mb-2 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">Portafolio Destacado</p>
-<h4 class="font-body text-3xl italic text-on-surface group-hover:translate-x-2 transition-transform duration-500">La Arquitectura del Impacto</h4>
-<div class="mt-6 flex items-center gap-2 text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-<span class="font-headline text-[0.7rem] uppercase tracking-widest">Ver Proyecto</span>
-<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
-</div>
-</div>
-</div><div class="reveal lg:col-span-2 relative overflow-hidden rounded-[2rem] bg-surface-container-high min-h-[340px] group active">
-<img alt="Visualización de calculadora de proyecciones" class="w-full h-full object-cover opacity-40 mix-blend-luminosity group-hover:scale-110 group-hover:opacity-60 transition-all duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuXu9B2HcEVtgH6oBYY-HR1GrUU4vmEF6oTU248Ykv7Uo_b97uqBGZ_TMb1RQQX7AO2NWMnZeBNtTM45cecdbsMtliwu3c0bK4HzyhuYkXs25HjuVBNPNJldzehaej3nUe55ZlFcMpMkSsxU3yHKxoKmiUFqDPhYMlWwuZ-b8iwD7641qWEd_fajp15olbAMmPeammUDeZChYoNTzyM_tcWHUrQ2_fl82lVMm000-AoAALa4Vtcm4wkyBtqlBSWgrWYz0sa5fqnutI">
-<div class="absolute inset-0 p-10 flex flex-col justify-end bg-gradient-to-t from-background/90 via-background/40 to-transparent">
-<p class="font-headline text-primary font-bold uppercase tracking-[0.4em] text-[0.6rem] mb-2 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">Herramienta de Análisis</p>
-<h4 class="font-body text-3xl italic text-on-surface group-hover:translate-x-2 transition-transform duration-500">Calculadora de Proyecciones Social Media</h4>
-<p class="text-on-surface-variant text-sm font-body opacity-0 group-hover:opacity-100 transition-opacity duration-700 mt-2 line-clamp-2">
-      Herramienta avanzada que utiliza APIs para analizar históricos y proyectar el crecimiento de seguidores con precisión quirúrgica.
-    </p>
-<a class="mt-6 flex items-center gap-2 text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-700" href="https://caculadora-de-proyecciones-6f38.vercel.app/" target="_blank">
-<span class="font-headline text-[0.7rem] uppercase tracking-widest">Abrir Herramienta</span>
-<span class="material-symbols-outlined text-sm">open_in_new</span>
-</a>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="bg-surface-container-lowest w-full py-16 px-8 border-t border-outline-variant/10 relative overflow-hidden">
-<div class="flex flex-col md:flex-row justify-between items-center gap-10 max-w-7xl mx-auto relative z-10">
-<div class="flex flex-col items-center md:items-start">
-<span class="text-2xl font-bold text-primary tracking-tighter font-headline mb-3">Génesis Basanta</span>
-<p class="font-body italic text-base text-secondary/60">Estrategia &amp; Datos</p><p class="font-headline text-[0.6rem] uppercase tracking-widest text-secondary/40 mt-4">© 2026 Génesis Basanta. Todos los derechos reservados.</p>
-</div>
-<div class="flex flex-wrap justify-center gap-12">
-<a class="text-secondary hover:text-primary transition-all duration-300 font-headline uppercase text-[0.65rem] tracking-[0.2em] relative group" href="mailto:genebasanta@gmail.com">
-                    Email
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-</a>
-<a class="text-secondary hover:text-primary transition-all duration-300 font-headline uppercase text-[0.65rem] tracking-[0.2em] relative group" href="https://www.linkedin.com/in/g%C3%A9nesis-gabriela-basanta-morales/">
-                    LinkedIn
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-</a>
-<a class="text-secondary hover:text-primary transition-all duration-300 font-headline uppercase text-[0.65rem] tracking-[0.2em] relative group" href="#">
-                    GitHub
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-</a>
-</div>
-<div class="flex gap-4">
-<button class="w-14 h-14 rounded-full bg-surface-container border border-outline-variant/20 flex items-center justify-center hover:bg-primary/10 hover:border-primary/40 group transition-all duration-500 shadow-lg" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-<span class="material-symbols-outlined text-primary text-2xl group-hover:-translate-y-1 transition-transform" data-icon="north">north</span>
-</button>
-</div>
-</div>
-<!-- Internal links for site structure -->
-<div class="mt-10 flex flex-wrap justify-center gap-8 max-w-7xl mx-auto opacity-50">
-<a class="font-headline uppercase tracking-wider text-[0.6rem] text-secondary hover:text-primary transition-colors" href="index.html">Inicio</a>
-<a class="font-headline uppercase tracking-wider text-[0.6rem] text-secondary hover:text-primary transition-colors" href="sobre-mi.html">Sobre Mí</a>
-<a class="font-headline uppercase tracking-wider text-[0.6rem] text-secondary hover:text-primary transition-colors" href="experiencia.html">Experiencia</a>
-<a class="font-headline uppercase tracking-wider text-[0.6rem] text-secondary hover:text-primary transition-colors" href="proyectos.html">Proyectos</a>
-<a class="font-headline uppercase tracking-wider text-[0.6rem] text-secondary hover:text-primary transition-colors" href="contacto.html">Contacto</a>
-</div>
-<!-- Decorative background elements -->
-<div class="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -mb-48 -mr-24 pointer-events-none"></div>
-</footer>
-<script>
-        // Intersection Observer for Reveal Animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Génesis Basanta, especialista en datos y planeación de marketing. Inteligencia del consumidor, medición de campañas, BI e IA aplicada en LATAM."><title>Génesis Basanta · Planeación digital y analítica</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script><script src="explorer.js" defer></script><script src="archive.js" defer></script><link rel="stylesheet" href="motion.css"><script src="motion.js" defer></script><link rel="stylesheet" href="folio.css"><script src="folio.js" defer></script></head>
+<body><canvas id="signal-field" aria-hidden="true"></canvas><a class="skip" href="#contenido">Saltar al contenido</a><header class="top"><div class="wrap nav"><a class="logo" href="#inicio"><span>GB</span> Génesis Basanta</a><nav aria-label="Principal"><a href="#proyectos">Casos</a><a href="#archivo">Entrevistas</a><a href="#experiencia">Experiencia</a><a href="#marcas">Marcas</a><a href="#perfil">Sobre mí</a><a href="#herramientas">Herramientas</a><a class="hire-nav" href="#contacto">Contacto</a></nav><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animaciones" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="motion-pause" d="M9 5v14m6-14v14"/><path class="motion-play" d="m9 5 11 7-11 7z"/></svg><span>Movimiento</span></button></div></header>
+<main id="contenido"><section class="folio-hero wrap" id="inicio"><div class="folio-intro"><p class="folio-eyebrow">Génesis Basanta · Portafolio</p><h1>Datos con <em>dirección.</em></h1><p class="folio-proof">Planeación digital, analítica y automatización aplicada. Llevo más de 10 años trabajando con equipos y marcas de LATAM, desde el análisis de audiencias hasta la operación diaria.</p><div class="folio-axes" role="group" aria-label="Explorar proyectos por especialidad"><button class="axis-strategy" type="button" data-hero-filter="strategy"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m16 8-2 6-6 2 2-6zM12 2v3m0 14v3M2 12h3m14 0h3"/></svg></span><span>Planeación</span></button><button class="axis-data" type="button" data-hero-filter="data"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="5" r="1"/></svg></span><span>Analítica</span></button><button class="axis-auto" type="button" data-hero-filter="auto"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4m-8-5-2 3h3l-1 3"/></svg></span><span>Automatización</span></button></div><p class="folio-brands"><strong><a href="#google">Google</a></strong><span>Coca-Cola LATAM</span><span>Ford LATAM</span><span>Natura</span></p></div><a class="folio-down" href="#proyectos">Explorar proyectos <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a></section><section id="proyectos" class="wrap section folio-projects" aria-labelledby="projects-title"><header class="folio-sectionhead"><p class="label">PORTAFOLIO</p><h2 id="projects-title">Proyectos destacados</h2></header><div class="folio-filters filter-line" role="group" aria-label="Filtrar proyectos"><button type="button" data-project-filter="all" aria-pressed="true">Todos</button><button type="button" data-project-filter="strategy" aria-pressed="false">Planeación</button><button type="button" data-project-filter="data" aria-pressed="false">Analítica</button><button type="button" data-project-filter="auto" aria-pressed="false">Automatización</button></div><p id="project-count" class="sr-only" role="status"></p><div class="folio-grid"><article class="folio-card axis-strategy" data-project-category="strategy"><a href="#google" aria-haspopup="dialog"><div class="folio-art"><span class="folio-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-6 4 12 3-6h4"/><circle cx="12" cy="12" r="10"/></svg></span><svg class="card-illustration" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M21 89h218M21 61h218M21 33h218" opacity=".3"/><path d="M23 70h36l14-13 13 19 19-41 18 31 15-13 15 10 20-22 17 15h44" stroke-width="2.2"/><circle cx="105" cy="35" r="5"/><circle cx="173" cy="41" r="5"/><path d="M105 22v6m0 14v48m68-35v35" stroke-dasharray="3 4"/></svg></div><div class="folio-cardcopy"><p class="folio-meta">Inteligencia de medios · Burson</p><h3>Google · Rapid Response Project</h3><p>Investigación de mercado y análisis de reputación para Google desde Burson.</p><ul><li>Investigación de mercado</li><li>Análisis de reputación</li></ul><span class="folio-open">Explorar caso</span></div></a></article><article class="folio-card axis-strategy" data-project-category="strategy"><a href="#natura" aria-haspopup="dialog"><div class="folio-art"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 9-5 12-10M6 16C2 9 10 4 20 4c0 9-3 15-11 14"/></svg></span><svg class="card-illustration" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="85" cy="60" r="42"/><circle cx="85" cy="60" r="27"/><circle cx="85" cy="60" r="11"/><path d="M85 8v104M34 60h109M85 60l36-26 34 6 29-17"/><circle cx="121" cy="34" r="4"/><circle cx="155" cy="40" r="4"/><circle cx="184" cy="23" r="4"/><path d="M170 78h42m-42 11h58m-58 11h33"/></svg></div><div class="folio-cardcopy"><p class="folio-meta">Inteligencia de marca · Burson</p><h3>Natura y Avon</h3><p>Investigación regional para entender la reputación y comparar mercados.</p><ul><li>Escucha social</li><li>Inteligencia de medios</li></ul><span class="folio-open">Explorar caso</span></div></a></article><article class="folio-card axis-data" data-project-category="data"><a href="#proyeccion" aria-haspopup="dialog"><div class="folio-art"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="5" r="1"/></svg></span><svg class="card-illustration" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M25 15v83h213M25 71h213M25 44h213" opacity=".45"/><path d="M25 86l36-14 33 3 33-42 32-9 34 38 45 11" stroke-width="3"/><path d="M25 61h213" stroke-dasharray="5 5"/><circle cx="159" cy="24" r="6"/><circle cx="127" cy="33" r="4"/></svg></div><div class="folio-cardcopy"><p class="folio-meta">Analítica predictiva · Prototipo</p><h3>Proyección de casos 2027</h3><p>Pon a prueba la capacidad del equipo cuando coinciden dos promociones.</p><ul><li>Python</li><li>Simulación Monte Carlo</li></ul><span class="folio-open">Ver caso y simulador</span></div></a></article><article class="folio-card axis-auto" data-project-category="auto"><a href="#auditoria" aria-haspopup="dialog"><div class="folio-art"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4m-8-5-2 3h3l-1 3"/></svg></span><svg class="card-illustration" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="32" y="17" width="50" height="27" rx="4"/><rect x="32" y="74" width="50" height="27" rx="4"/><path d="M82 30h27l21 29m-48 29h27l21-29m35 0h27"/><path d="m147 36 23 23-23 23-23-23z"/><rect x="193" y="41" width="48" height="36" rx="4"/><path d="m205 59 7 7 15-15"/></svg></div><div class="folio-cardcopy"><p class="folio-meta">Automatización · En operación</p><h3>Auditoría de etiquetas</h3><p>De revisar etiquetas una vez al mes a detectar errores cada día hábil.</p><ul><li>Python</li><li>Claude</li></ul><span class="folio-open">Explorar caso</span></div></a></article><article class="folio-card axis-strategy" data-project-category="strategy"><a href="#lg" aria-haspopup="dialog"><div class="folio-art"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-7 3-4 3 2 4-4"/></svg></span><svg class="card-illustration" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="30" y="20" width="64" height="62" rx="5"/><rect x="111" y="30" width="54" height="62" rx="5"/><rect x="182" y="39" width="47" height="62" rx="5"/><path d="M42 67l12-14 9 3 17-21m40 41 9-12 8 4 18-9m36 22 9-11 7 4 14-16"/></svg></div><div class="folio-cardcopy"><p class="folio-meta">Estrategia · LG Colombia</p><h3>Estrategia digital para LG</h3><p>Una decisión distinta para cada canal, basada en el comportamiento de su audiencia.</p><ul><li>Audiencias</li><li>Contenido</li></ul><span class="folio-open">Explorar caso</span></div></a></article><article class="folio-card axis-data" data-project-category="data"><a href="#csat" aria-haspopup="dialog"><div class="folio-art"><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H8l-4 3 1-5a7 7 0 0 1-1-5 8 8 0 1 1 16 0Z"/><path d="M8 12h2l1-3 2 5 1-2h2"/></svg></span><svg class="card-illustration" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M32 97h202"/><path d="M46 97V69h17v28m20 0V42h17v55m20 0V22h17v75m20 0V54h17v43m20 0V63h17v34"/><path d="M33 59l21-5 38-24 37 10 38 8 36-17 31-10" stroke-width="2.5"/></svg></div><div class="folio-cardcopy"><p class="folio-meta">Analítica y BI · LATAM</p><h3>Satisfacción del consumidor</h3><p>Del promedio regional a identificar qué consultas y mercados revisar primero.</p><ul><li>CSAT</li><li>BI</li></ul><span class="folio-open">Explorar caso</span></div></a></article></div><dialog id="google" class="folio-dialog axis-strategy" aria-labelledby="google-title"><div class="folio-dialog-inner"><form method="dialog"><button class="folio-close" aria-label="Cerrar caso" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2"/></svg></button></form><header><span class="folio-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-6 4 12 3-6h4"/><circle cx="12" cy="12" r="10"/></svg></span><p class="folio-meta">Inteligencia de medios · Burson</p><h2 id="google-title">Google · Rapid Response Project</h2><p>Investigación de mercado y análisis de reputación para Google desde Burson.</p></header><div class="folio-detail"><p><strong>Mi rol.</strong> Como Data Analyst en Burson, trabajé en Rapid Response Project para Google.</p><p><strong>Qué se ejecutó.</strong> Mi aporte se centró en la investigación de mercado y el análisis de reputación.</p><p><strong>Cómo trabajaba los datos en Burson.</strong> Extraía datos con SQL, los procesaba y limpiaba con Python, y desarrollaba informes de inteligencia de medios y competencia para clientes regionales.</p><a class="inline" href="#experiencia">Ver mi experiencia en Burson</a></div></div></dialog><dialog id="natura" class="folio-dialog axis-strategy" aria-labelledby="natura-title"><div class="folio-dialog-inner"><form method="dialog"><button class="folio-close" aria-label="Cerrar caso" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2"/></svg></button></form><header><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 9-5 12-10M6 16C2 9 10 4 20 4c0 9-3 15-11 14"/></svg></span><p class="folio-meta">Inteligencia de marca · Burson</p><h2 id="natura-title">Natura y Avon</h2><p>Investigación regional para entender la reputación y comparar mercados.</p></header><div class="folio-detail"><p><strong>Mi aporte.</strong> Lideré investigación de mercado y análisis de reputación para Natura y Avon desde Burson. Trabajé la lectura de conversación digital y de medios junto con el contexto de la competencia.</p><p><strong>Qué aportó.</strong> Los informes de inteligencia de medios ayudaban a comparar señales entre mercados y a distinguir qué temas merecían seguimiento, sin asumir que una misma lectura aplicaba a toda la región.</p><p class="note">El alcance del trabajo incluía inteligencia de medios y competencia; no se muestran cifras internas.</p></div></div></dialog><dialog id="proyeccion" class="folio-dialog axis-data" aria-labelledby="proyeccion-title"><div class="folio-dialog-inner"><form method="dialog"><button class="folio-close" aria-label="Cerrar caso" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2"/></svg></button></form><header><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="5" r="1"/></svg></span><p class="folio-meta">Analítica predictiva · Prototipo</p><h2 id="proyeccion-title">Proyección de casos 2027</h2><p>Pon a prueba la capacidad del equipo cuando coinciden dos promociones.</p></header><section class="dialog-demo" aria-labelledby="dialog-demo-title"><p class="label">DATOS DE EJEMPLO</p><h3 id="dialog-demo-title">¿Alcanza la capacidad?</h3><div class="inline-sim" id="port-sim">
+<div class="inline-controls"><div class="inline-scenarios" role="group" aria-label="Escenario de proyección"><button type="button" data-hero-scenario="expected" aria-pressed="true">Esperado</button><button type="button" data-hero-scenario="critical" aria-pressed="false">Crítico</button></div><div class="inline-capacity"><label for="port-capacity">Capacidad semanal</label><output id="port-capacity-value" for="port-capacity">4.000 casos</output><input id="port-capacity" type="range" min="2000" max="6500" step="100" value="4000" aria-valuetext="4.000 casos por semana"></div></div>
+<figure class="sim-figure" aria-labelledby="port-chart-title"><figcaption id="port-chart-title">Demanda por semana <span><i></i> Capacidad</span></figcaption>
+<div class="sim-plot" style="--threshold:57.143%"><ul aria-label="Casos proyectados por semana"><li style="--level:32.857%"><div class="plot-cell"><span class="plot-bar"><b>2.300</b></span></div><span class="plot-week">S14</span></li><li style="--level:49.286%"><div class="plot-cell"><span class="plot-bar"><b>3.450</b></span></div><span class="plot-week">S15</span></li><li style="--level:65.714%"><div class="plot-cell"><span class="plot-bar is-over"><b>4.600</b></span></div><span class="plot-week">S16</span></li><li style="--level:74.286%"><div class="plot-cell"><span class="plot-bar is-over"><b>5.200</b></span></div><span class="plot-week">S17</span></li><li style="--level:55.714%"><div class="plot-cell"><span class="plot-bar"><b>3.900</b></span></div><span class="plot-week">S18</span></li><li style="--level:39.286%"><div class="plot-cell"><span class="plot-bar"><b>2.750</b></span></div><span class="plot-week">S19</span></li></ul><span class="plot-threshold" aria-hidden="true"></span></div></figure>
+<p class="inline-result" id="port-result" aria-live="polite" aria-atomic="true"><strong>2 de 6 semanas</strong> superan la capacidad.</p>
+</div></section><div class="folio-detail"><p><strong>Mi aporte.</strong> Lideré el proyecto, definí el problema y diseñé un modelo en Python que separa el volumen habitual del efecto de cada promoción. Usé simulación Monte Carlo para explorar incertidumbre y escenarios críticos.</p><p><strong>IA y automatización.</strong> Usé Claude para prototipar, desarrollar código y preparar borradores de respuestas por campaña. El volumen lo calcula el modelo estadístico, no Claude.</p><p><strong>Qué construí.</strong> Un calendario anual interactivo en 3D con un umbral de capacidad ajustable, fichas por promoción, un video animado y un kit de respuestas predefinidas.</p><p class="note">4.000 escenarios simulados por promoción. Prototipo con datos de ejemplo; validación con el histórico real pendiente.</p><a class="inline" href="#laboratorio" data-focus-demo="forecast">Probar el simulador</a> <a class="inline project-original" href="https://claude.ai/artifact/TnGc1HYB7Mfs3X1VfjkBSD">Abrir el prototipo 3D</a></div></div></dialog><dialog id="auditoria" class="folio-dialog axis-auto" aria-labelledby="auditoria-title"><div class="folio-dialog-inner"><form method="dialog"><button class="folio-close" aria-label="Cerrar caso" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2"/></svg></button></form><header><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4m-8-5-2 3h3l-1 3"/></svg></span><p class="folio-meta">Automatización · En operación</p><h2 id="auditoria-title">Auditoría de etiquetas</h2><p>De revisar etiquetas una vez al mes a detectar errores cada día hábil.</p></header><div class="folio-detail"><p><strong>Mi aporte.</strong> Definí con el negocio las reglas de etiquetado y diseñé el flujo en Python. Combina casos de Sprinklr y Nexus, quita duplicados y contrasta cada etiqueta con el calendario vigente y el contexto del comentario.</p><p><strong>IA y criterio humano.</strong> Incorporé Claude al flujo de análisis de comentarios. Las reglas del negocio separan errores claros de casos para revisión humana; cuando no hay evidencia suficiente, el flujo no recomienda una etiqueta.</p><p><strong>Qué entrega.</strong> Un Excel de correcciones en Drive, una tarjeta automática en Google Chat y un resumen semanal. Los reportes ocultan los datos personales de consumidores.</p><p class="note">En operación: de una revisión al mes a un flujo cada día hábil.</p><a class="inline" href="#laboratorio" data-focus-demo="audit">Probar un caso de auditoría</a></div></div></dialog><dialog id="lg" class="folio-dialog axis-strategy" aria-labelledby="lg-title"><div class="folio-dialog-inner"><form method="dialog"><button class="folio-close" aria-label="Cerrar caso" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2"/></svg></button></form><header><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-7 3-4 3 2 4-4"/></svg></span><p class="folio-meta">Estrategia · LG Colombia</p><h2 id="lg-title">Estrategia digital para LG</h2><p>Una decisión distinta para cada canal, basada en el comportamiento de su audiencia.</p></header><div class="folio-detail"><p><strong>Mi aporte.</strong> Partí de cómo se comportaba la audiencia en cada canal. Convertí las diferencias de comportamiento en una estrategia de contenido por canal, en vez de replicar la misma pauta editorial.</p><p><strong>Qué quedó.</strong> Un criterio para asignar contenido según la audiencia del canal. La estrategia salió del análisis, no de una lista genérica de formatos.</p></div></div></dialog><dialog id="csat" class="folio-dialog axis-data" aria-labelledby="csat-title"><div class="folio-dialog-inner"><form method="dialog"><button class="folio-close" aria-label="Cerrar caso" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2"/></svg></button></form><header><span class="folio-icon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H8l-4 3 1-5a7 7 0 0 1-1-5 8 8 0 1 1 16 0Z"/><path d="M8 12h2l1-3 2 5 1-2h2"/></svg></span><p class="folio-meta">Analítica y BI · LATAM</p><h2 id="csat-title">Satisfacción del consumidor</h2><p>Del promedio regional a identificar qué consultas y mercados revisar primero.</p></header><div class="folio-detail"><p><strong>Mi aporte.</strong> Analicé satisfacción por mercado, plataforma y tipo de contacto. Separé el volumen de respuestas del resultado y señalé las diferencias de composición entre canales.</p><p><strong>Qué encontré.</strong> En una de las plataformas, las consultas concentraban la mayoría de las respuestas y tenían menor satisfacción que el promedio. Eso justificaba revisar primero la claridad y la capacidad de resolución de esas respuestas; no demostraba por sí solo cuál era la causa.</p></div></div></dialog><div class="lab" id="laboratorio"><div class="labhead"><div><p class="label">LABORATORIO INTERACTIVO</p><h3>Explora un escenario</h3></div><span class="sample">DATOS FICTICIOS</span></div>
+<div class="switch" role="group" aria-label="Proyecto para explorar"><button type="button" data-mode="forecast" aria-pressed="true">Proyección 2027</button><button type="button" data-mode="audit" aria-pressed="false">Auditoría de etiquetas</button></div>
+<div class="lab-layout"><div id="demo"><p>Elige un proyecto para explorar una recreación simplificada del flujo.</p></div><div class="diagram"><p class="label">PROYECCIÓN ANUAL</p><div class="diagramart" aria-hidden="true"><svg viewBox="0 0 470 306" role="presentation" class="orbit"><g class="orbit-scene"><path d="M235 0V306M25 153H445" class="orbit-axis"/><circle cx="235" cy="153" r="132" class="orbit-outer"/><circle cx="235" cy="153" r="111" class="orbit-limit"/><circle cx="235" cy="153" r="92" class="orbit-grid"/><circle cx="235" cy="153" r="73" class="orbit-grid"/><g class="orbital-bars"><path class="orbit-ray risk" style="--delay:0ms" d="M235.0 59.0L235.0 18.5"/><path class="orbit-ray risk" style="--delay:10ms" d="M246.1 59.7L250.7 21.5"/><path class="orbit-ray" style="--delay:20ms" d="M257.1 61.6L263.3 35.7"/><path class="orbit-ray" style="--delay:30ms" d="M267.7 64.9L275.1 45.1"/><path class="orbit-ray" style="--delay:40ms" d="M277.9 69.4L283.9 57.7"/><path class="orbit-ray" style="--delay:50ms" d="M287.5 75.0L292.6 67.6"/><path class="orbit-ray" style="--delay:60ms" d="M296.4 81.8L304.3 72.6"/><path class="orbit-ray" style="--delay:70ms" d="M304.4 89.6L319.1 76.0"/><path class="orbit-ray" style="--delay:80ms" d="M311.4 98.2L332.7 82.9"/><path class="orbit-ray risk" style="--delay:90ms" d="M317.3 107.6L349.3 90.0"/><path class="orbit-ray risk" style="--delay:100ms" d="M322.1 117.7L360.5 102.1"/><path class="orbit-ray" style="--delay:110ms" d="M325.7 128.2L351.7 121.1"/><path class="orbit-ray" style="--delay:120ms" d="M328.0 139.1L337.0 137.8"/><path class="orbit-ray" style="--delay:130ms" d="M329.0 150.2L342.8 149.8"/><path class="orbit-ray" style="--delay:140ms" d="M328.6 161.3L350.5 163.3"/><path class="orbit-ray" style="--delay:150ms" d="M327.0 172.4L353.3 177.9"/><path class="orbit-ray" style="--delay:160ms" d="M324.0 183.1L347.4 191.0"/><path class="orbit-ray" style="--delay:170ms" d="M319.9 193.4L335.3 200.8"/><path class="orbit-ray" style="--delay:180ms" d="M314.5 203.2L323.2 208.7"/><path class="orbit-ray" style="--delay:190ms" d="M308.0 212.2L321.6 223.3"/><path class="orbit-ray risk" style="--delay:200ms" d="M300.5 220.4L326.7 247.4"/><path class="orbit-ray risk" style="--delay:210ms" d="M292.0 227.7L317.0 260.4"/><path class="orbit-ray" style="--delay:220ms" d="M282.8 233.9L296.5 257.2"/><path class="orbit-ray" style="--delay:230ms" d="M272.9 239.0L282.2 260.2"/><path class="orbit-ray" style="--delay:240ms" d="M262.5 242.9L266.9 257.3"/><path class="orbit-ray" style="--delay:250ms" d="M251.6 245.5L253.3 254.8"/><path class="orbit-ray" style="--delay:260ms" d="M240.6 246.8L241.2 257.5"/><path class="orbit-ray" style="--delay:270ms" d="M229.4 246.8L228.4 264.6"/><path class="orbit-ray" style="--delay:280ms" d="M218.4 245.5L213.9 270.2"/><path class="orbit-ray" style="--delay:290ms" d="M207.5 242.9L198.4 273.0"/><path class="orbit-ray risk" style="--delay:300ms" d="M197.1 239.0L180.1 277.7"/><path class="orbit-ray" style="--delay:310ms" d="M187.2 233.9L170.7 261.8"/><path class="orbit-ray" style="--delay:320ms" d="M178.0 227.7L172.5 234.9"/><path class="orbit-ray" style="--delay:330ms" d="M169.5 220.4L161.1 229.1"/><path class="orbit-ray" style="--delay:340ms" d="M162.0 212.2L146.6 224.7"/><path class="orbit-ray" style="--delay:350ms" d="M155.5 203.2L133.4 217.1"/><path class="orbit-ray" style="--delay:360ms" d="M150.1 193.4L126.7 204.6"/><path class="orbit-ray" style="--delay:370ms" d="M146.0 183.1L127.6 189.3"/><path class="orbit-ray" style="--delay:380ms" d="M143.0 172.4L131.6 174.8"/><path class="orbit-ray" style="--delay:390ms" d="M141.4 161.3L130.9 162.3"/><path class="orbit-ray" style="--delay:400ms" d="M141.0 150.2L107.6 149.2"/><path class="orbit-ray risk" style="--delay:410ms" d="M142.0 139.1L100.3 132.9"/><path class="orbit-ray" style="--delay:420ms" d="M144.3 128.2L115.3 120.3"/><path class="orbit-ray" style="--delay:430ms" d="M147.9 117.7L124.9 108.4"/><path class="orbit-ray" style="--delay:440ms" d="M152.7 107.6L137.5 99.3"/><path class="orbit-ray" style="--delay:450ms" d="M158.6 98.2L150.2 92.1"/><path class="orbit-ray" style="--delay:460ms" d="M165.6 89.6L158.6 83.1"/><path class="orbit-ray" style="--delay:470ms" d="M173.6 81.8L163.5 70.0"/><path class="orbit-ray" style="--delay:480ms" d="M182.5 75.0L169.4 55.5"/><path class="orbit-ray" style="--delay:490ms" d="M192.1 69.4L179.7 45.4"/><path class="orbit-ray risk" style="--delay:500ms" d="M202.3 64.9L187.8 26.0"/><path class="orbit-ray risk" style="--delay:510ms" d="M212.9 61.6L204.3 25.9"/><path class="orbit-ray" style="--delay:520ms" d="M223.9 59.7L222.0 43.8"/></g><circle cx="235" cy="153" r="103" class="orbit-scan"/><text x="235" y="146" text-anchor="middle" class="orbit-year">2027</text><text x="235" y="169" text-anchor="middle" class="orbit-caption">53 SEMANAS · ILUSTRACIÓN</text></g></svg></div><div class="legend"><span>Proyección</span><span>Capacidad</span><span>Semanas en riesgo</span></div></div></div></div>
+<p class="label more">OTROS PROYECTOS</p><div class="cases">
+<article><p class="label">OPERACIÓN · DETECCIÓN</p><h3>Radar de Alertas</h3><p>Flujo para revisar alertas entre fuentes, distinguir novedades de registros repetidos y seguir su evolución por país, campaña y canal.</p></article>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    // Add a small delay for staggered effect
-                    setTimeout(() => {
-                        entry.target.classList.add('active');
-                    }, index % 3 * 100); 
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
-
-
-</body></html>
+</div></section>
+<section id="archivo" class="wrap section archive-section" aria-labelledby="archive-title">
+<div class="archive-head"><div><span class="folio-icon section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></span><p class="label">ENTREVISTAS Y PROYECTOS</p><h2 id="archive-title">Más allá del dashboard.</h2></div><p>Conversaciones, investigaciones y herramientas de mi portafolio original.</p></div>
+<div class="filter-line" role="group" aria-label="Filtrar el archivo"><button type="button" data-archive-filter="all" aria-pressed="true">Todo</button><button type="button" data-archive-filter="video" aria-pressed="false">Videos</button><button type="button" data-archive-filter="research" aria-pressed="false">Investigaciones</button><button type="button" data-archive-filter="tool" aria-pressed="false">Herramientas</button></div>
+<p class="archive-count" id="archive-count" aria-live="polite">7 piezas</p>
+<div class="archive-list">
+<article class="archive-item media-item" data-archive-kind="video"><div class="reel-screen" data-video="cu8HTGWjF2g"><button type="button" class="reel-play" aria-label="Reproducir entrevista de TD Talks"><span aria-hidden="true">▶</span> Reproducir entrevista</button></div><div><p class="label">ENTREVISTA · TD TALKS / TOOLDATA</p><h3>¿Cómo aportar con datos a la estrategia de creatividad?</h3><a href="https://www.youtube.com/watch?v=cu8HTGWjF2g">Ver en YouTube</a></div></article>
+<article class="archive-item media-item" data-archive-kind="video"><div class="reel-screen reel-coke" data-video="OUH8tVZr9Io"><button type="button" class="reel-play" aria-label="Reproducir Experiencia en Coca-Cola"><span aria-hidden="true">▶</span> Reproducir video</button></div><div><p class="label">VIDEO · EXPERIENCIA PROFESIONAL</p><h3>Experiencia en Coca-Cola</h3><a href="https://www.youtube.com/watch?v=OUH8tVZr9Io">Ver en YouTube</a></div></article>
+<article class="archive-item" data-archive-kind="research"><span class="folio-icon archive-icon kind-research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5m-12-9h6"/></svg></span><div><p class="label">CULTURA Y TECNOLOGÍA · BURSON</p><h3>F1 Reloaded</h3><p>Cómo la Fórmula 1 conecta con nuevas audiencias a través de la cultura pop y los canales digitales.</p><a href="https://www.linkedin.com/posts/burson_f1-reloaded-activity-7345869497767002112-JcCw">Ver publicación de Burson</a></div></article>
+<article class="archive-item" data-archive-kind="research"><span class="folio-icon archive-icon kind-research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5m-12-9h6"/></svg></span><div><p class="label">ESCUCHA SOCIAL · SEMANA</p><h3>Equidad de género en la conversación digital</h3><p>Una lectura de las conversaciones en Colombia sobre equidad de género.</p><a href="https://www.semana.com/mujeres/articulo/las-discusiones-en-redes-sociales-evidencian-un-creciente-interes-por-la-equidad-de-genero-en-colombia/202411/">Leer artículo en Semana</a></div></article>
+<article class="archive-item" data-archive-kind="research"><span class="folio-icon archive-icon kind-research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5m-12-9h6"/></svg></span><div><p class="label">INVESTIGACIÓN · GAMING Y STREAMING</p><h3>Gaming y comunicación digital</h3><p>Comunidades, conversaciones y streaming móvil en América Latina.</p><a href="https://www.linkedin.com/in/g%C3%A9nesis-gabriela-basanta-morales/overlay/Project/189847321/treasury/?profileId=ACoAAB83dfgBzmkonP51B4OEEYWgmsGUIi7pyXk">Ver proyecto en LinkedIn</a></div></article>
+<article class="archive-item" data-archive-kind="research"><span class="folio-icon archive-icon kind-research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5m-12-9h6"/></svg></span><div><p class="label">ESCUCHA SOCIAL · COLOMBIA</p><h3>Monitoreo del Paro Nacional</h3><p>Seguimiento de temas y sentimiento durante una conversación social de alto impacto.</p><a href="https://www.linkedin.com/in/g%C3%A9nesis-gabriela-basanta-morales/overlay/Project/928966112/treasury/?profileId=ACoAAB83dfgBzmkonP51B4OEEYWgmsGUIi7pyXk">Ver proyecto en LinkedIn</a></div></article>
+<article class="archive-item" data-archive-kind="tool"><span class="folio-icon archive-icon kind-tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M6 15v-4m4 4V8m4 7v-4m4 4V5"/></svg></span><div><p class="label">HERRAMIENTA · ANALÍTICA SOCIAL</p><h3>Calculadora de proyecciones</h3><p>Herramienta independiente para explorar el crecimiento de audiencias a partir de históricos.</p><a href="https://caculadora-de-proyecciones-6f38.vercel.app/">Abrir calculadora</a></div></article>
+</div></section>
+<section class="wrap section agency-experience" id="experiencia" aria-labelledby="experience-title"><header class="folio-sectionhead"><p class="label">TRAYECTORIA PROFESIONAL</p><h2 id="experience-title">Experiencia en agencias</h2></header><ol class="agency-timeline"><li class="agency-entry"><span class="folio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3-6 4 12 3-6h2"/></svg></span><div><h3>Findasense</h3><p class="agency-role">Consumer Care · Coca-Cola LATAM</p><p class="agency-work">Monitoreo de alertas y análisis de casos y satisfacción. Diseño de flujos para reducir revisiones manuales y conservar la trazabilidad.</p><div class="agency-links"><a href="#auditoria">Auditoría de etiquetas</a></div></div></li><li class="agency-entry"><span class="folio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 15v-4m5 4V7m5 8v-6"/></svg></span><div><h3>Asylum</h3><p class="agency-role">Data Analyst Sr.</p><p class="agency-work">Lideré la elaboración de reportes de pauta y el análisis de competencia para orientar decisiones de rendimiento de marcas como Mary Kay, Casio y Yupi.</p></div></li><li class="agency-entry"><span class="folio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12h-9l-4 3v-3H4zM8 9h8m-8 4h6"/></svg></span><div><h3>Burson</h3><p class="agency-role">Data Analyst</p><p class="agency-work">Lideré investigación de mercado y análisis de reputación. Desarrollé informes de inteligencia de medios y competencia para equipos de seis países.</p><div class="agency-links"><a href="#google">Google · Rapid Response</a><a href="#natura">Natura y Avon</a></div></div></li><li class="agency-entry"><span class="folio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4zM8 20h8m-4-4v4M7 12l3-3 3 2 4-4"/></svg></span><div><h3>Ogilvy</h3><p class="agency-role">Social Media Strategist · Cono Sur</p><p class="agency-work">Dirigí la planeación digital para el portafolio de Coca-Cola en el Cono Sur. Coordiné equipos de comunidad y analicé el desempeño de las campañas para orientar ajustes.</p><div class="agency-links"><a href="#archivo">Experiencia con Coca-Cola</a></div></div></li><li class="agency-entry"><span class="folio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14v12H5zm3-3h8v3M8 11h8m-8 4h6"/></svg></span><div><h3>Wunderman Thompson</h3><p class="agency-role">Social Media Strategist</p><p class="agency-work">Diseñé y ejecuté el ecosistema digital de Ford y Motorcraft en Colombia, Chile y Perú. Trabajé en generación de leads, coordinación de contenidos y gestión de crisis.</p></div></li></ol></section><section id="marcas" class="wrap section brandwork" aria-labelledby="titulo-marcas">
+<div class="brandhead"><div><span class="folio-icon section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zm0 9 9-4m-9 4-9-4m9 4v9"/></svg></span><p class="label">EXPERIENCIA CON CLIENTES</p><h2 id="titulo-marcas">Marcas con las que he trabajado.</h2></div><p>Proyectos desde agencia para marcas locales y regionales. Mi trabajo ha abarcado estrategia digital, análisis de audiencias y medición de desempeño.</p></div>
+<dl class="brandgrid">
+<div><dt>Tecnología y electrónica</dt><dd><strong><a href="#google">Google</a></strong><span>LG Colombia</span><span>Casio G-SHOCK</span></dd></div>
+<div><dt>Consumo masivo</dt><dd><strong>Coca-Cola LATAM</strong><span>Colgate</span><span>Yupi</span><span>Church &amp; Dwight</span></dd></div>
+<div><dt>Automotriz</dt><dd><strong>Ford LATAM</strong><span>Renault</span><span>Mercedes-Benz</span><span>Honda</span></dd></div>
+<div><dt>Belleza y cuidado personal</dt><dd><strong>Natura LATAM</strong><span>Avon</span><span>Mary Kay</span></dd></div>
+<div><dt>Servicios financieros</dt><dd><strong>Visa</strong></dd></div>
+<div><dt>Hotelería</dt><dd><strong>Marriott</strong></dd></div>
+</dl></section>
+<section id="perfil" class="wrap section journey"><div class="journeytop portrait-intro"><div class="aboutcopy"><p class="label">SOBRE MÍ</p><h2>Hola, soy Génesis.</h2><p>Trabajo entre el análisis y la ejecución. He pasado por agencias como Ogilvy, Wunderman Thompson, Burson y Findasense, combinando planeación digital, medición de campañas e inteligencia del consumidor.</p><p>Me interesa que un análisis termine en algo útil: una decisión más clara, una campaña mejor medida o un proceso que el equipo ya no tenga que repetir a mano.</p><blockquote class="gene-quote">¡Si te apasiona, estás en lo correcto!</blockquote></div><figure class="portrait-frame"><img src="genesis-basanta.png" alt="Retrato de Génesis Basanta" width="384" height="512" loading="lazy" decoding="async"><figcaption><span>Génesis Basanta</span><span>Bogotá, Colombia</span></figcaption></figure></div>
+<h3 class="journey-title">Mi trayectoria, en tres líneas de trabajo</h3><div class="journeygrid"><article><span class="journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.8 8.2-2 5.6-5.6 2 2-5.6z"/></svg></span><p class="label">PLANEACIÓN DIGITAL</p><h3>Entender a la audiencia</h3><p>Escucha social, análisis de audiencias y estrategia de contenidos por canal. Experiencia con marcas como LG, Natura y Avon desde agencia.</p></article>
+<article><span class="journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15h16M7 15l4-5 4 2 5-6"/><path d="M17 6h3v3"/></svg></span><p class="label">ANALÍTICA Y RENDIMIENTO</p><h3>Medir lo que importa</h3><p>Dashboards e informes para seguimiento de campañas, paid media y experiencia del consumidor. Trabajo con indicadores de interacción, conversión y satisfacción, según la pregunta de negocio.</p></article>
+<article><span class="journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="3.5" width="7" height="5" rx="1"/><path d="M12 8.5V12m-6 3v-3h12v3"/><rect x="3" y="15" width="6" height="5.5" rx="1"/><rect x="15" y="15" width="6" height="5.5" rx="1"/></svg></span><p class="label">IA Y AUTOMATIZACIÓN</p><h3>Volver repetible el análisis</h3><p>En Findasense trabajo con Consumer Care de Coca-Cola LATAM. Diseño flujos de análisis y criterios de revisión para que el equipo pueda actuar sin perder trazabilidad.</p></article></div>
+<section id="herramientas" class="toolkit" aria-labelledby="toolkit-heading"><span class="folio-icon section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18m-11 0v3h4v-3"/></svg></span><p class="label">HERRAMIENTAS</p><h3 id="toolkit-heading">Qué uso y para qué</h3><div class="filter-line" role="group" aria-label="Explorar herramientas por uso"><button type="button" data-tool-filter="reputation" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H8l-4 3 1-5a7 7 0 0 1-1-5 8 8 0 1 1 16 0Z"/><path d="M8 12h2l1-3 2 5 1-2h2"/></svg>Reputación</button><button type="button" data-tool-filter="analytics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 2 5-7"/><circle cx="11" cy="10" r="1"/><circle cx="20" cy="5" r="1"/></svg>Datos y BI</button><button type="button" data-tool-filter="media" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-7 3-4 3 2 4-4"/></svg>Campañas</button><button type="button" data-tool-filter="automation" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4m-8-5-2 3h3l-1 3"/></svg>Automatización</button></div>
+<div class="tool-panel" data-tool-panel="reputation"><p>Para seguir la conversación pública e identificar señales de reputación.</p><ul class="tags"><li>Brandwatch</li><li>Meltwater</li><li>Sprinklr</li><li>Nexus</li></ul><a href="#natura">Ver el caso de Natura y Avon</a></div>
+<div class="tool-panel" data-tool-panel="analytics" hidden><p>Para extraer, limpiar, modelar y visualizar datos.</p><ul class="tags"><li>SQL</li><li>Python</li><li>Power BI</li><li>Tableau</li><li>Looker Studio</li><li>Domo</li></ul><a href="#proyeccion">Ver el modelo de proyección</a></div>
+<div class="tool-panel" data-tool-panel="media" hidden><p>Para analizar campañas, audiencias y rendimiento por canal.</p><ul class="tags"><li>Google Analytics 4</li><li>Google Ads</li><li>Meta Ads Manager</li><li>DV360</li></ul><a href="#lg">Ver la estrategia por canal para LG</a></div>
+<div class="tool-panel" data-tool-panel="automation" hidden><p>Para llevar el análisis a la operación sin tener que repetir pasos manuales.</p><ul class="tags"><li>Claude</li><li>Codex</li><li>Python</li><li>Apps Script</li><li>Google Drive</li><li>Google Chat</li></ul><a href="#auditoria">Ver la auditoría automatizada</a></div></section></section>
+</main><footer id="contacto"><div class="wrap end"><div><p class="label">BOGOTÁ, COLOMBIA</p><h2>Hablemos.</h2><p>Me interesa conversar sobre roles en planeación digital, analítica de marketing e inteligencia del consumidor.</p></div><div class="actions"><a class="button primary" href="mailto:genebasanta@gmail.com">Escríbeme</a><a class="button ghost" href="https://www.linkedin.com/in/g%C3%A9nesis-gabriela-basanta-morales" rel="noopener">LinkedIn</a></div></div><div class="wrap fine">Génesis Basanta · Datos y planeación</div></footer></body></html>
